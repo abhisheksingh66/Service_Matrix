@@ -1,0 +1,107 @@
+$border: #dcdcdc;
+$blue: #0078d4;
+$green: #2e7d32;
+$bg: #f5f7fa;
+$header-bg: #f3f3f3;
+
+.matrix-wrapper {
+  padding: 24px;
+  background: $bg;
+  min-height: 100vh;
+}
+
+.matrix-container {
+  display: flex;
+  background: white;
+  border: 1px solid $border;
+  height: 600px;
+}
+
+/* LEFT PANEL */
+.locations-panel {
+  width: 300px;
+  border-right: 1px solid $border;
+  overflow-y: auto;
+
+  .location-item {
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+
+    &:hover {
+      background: #f1f6ff;
+    }
+
+    &.active {
+      background: #eaf2ff;
+      border-left: 4px solid $blue;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: $green;
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+
+    .loc-name {
+      font-weight: 600;
+      color: $blue;
+    }
+
+    .loc-sub {
+      font-size: 12px;
+      color: #666;
+    }
+  }
+}
+
+/* RIGHT TABLE */
+.table-panel {
+  flex: 1;
+  padding: 16px;
+  overflow-x: auto;
+
+  .table-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    th,
+    td {
+      border: 1px solid $border;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: $header-bg;
+      font-weight: 600;
+    }
+
+    th.left,
+    td.location-link {
+      text-align: left;
+    }
+
+    .location-link {
+      color: $blue;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .check {
+      color: $green;
+      font-weight: bold;
+      font-size: 16px;
+    }
+  }
+}
